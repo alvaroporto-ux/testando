@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Prova: 16 Questões — Probabilidade & Geometria (Didático, sem API)</title>
+<style>
+:root{--bg:#ffffff;--card:#fbfbfb;--text:#0b0b0b;--accent:#0b5cff;--muted:#666}
+[data-theme="dark"]{--bg:#0b0f1a;--card:#0f1724;--text:#e6eef8;--accent:#6ea8ff;--muted:#9fb3d9}
+*{box-sizing:border-box}
+body{font-family:Inter, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+h1{font-size:20px;margin:0}
+p.lead{margin:0;color:var(--muted)}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06);margin-bottom:12px}
+.q{margin-bottom:12px}
+.q h3{margin:0 0 8px 0;font-size:15px}
+.options{display:flex;flex-direction:column;gap:6px}
+label.opt{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;border:1px solid #eee;cursor:pointer}
+input[type=radio]{width:16px;height:16px}
+.illustr{margin-top:8px}
+footer{display:flex;gap:10px;align-items:center;margin-top:14px}
+button{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+button.secondary{background:#f3f4f6;color:#111}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none}
+.theme-toggle{margin-left:auto;display:flex;gap:8px;align-items:center}
+textarea{width:100%;height:90px;padding:8px;border-radius:8px;border:1px solid #ddd;background:transparent;color:var(--text)}
+.svgbox{width:120px;height:90px;display:inline-block;vertical-align:middle}
+.row{display:flex;gap:12px;align-items:flex-start}
+.answer-list{margin-top:10px;padding:10px;border-radius:8px;background:var(--card);}
+</style>
+</head>
+<body data-theme="light">
+<div class="wrap">
+<header>
+<div style="width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#0b5cff,#6ea8ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700">PT</div>
+<div>
+<h1>Prova — 16 questões (Didático)</h1>
+<p class="lead small">6 questões de múltipla escolha (Q1–Q6) e 10 discursivas (Q7–Q16). As questões seguem a ordem da lista enviada. Tema: <strong>Claro/Escuro</strong>.</p>
+</div>
+<div class="theme-toggle">
+<label class="small">Tema</label>
+<select id="themeSelect" title="Selecionar tema">
+<option value="light">Claro</option>
+<option value="dark">Escuro</option>
+</select>
+</div>
+</header>
+<form id="quiz">
+<!-- Questões objetivas (Q1-Q6) -->
+<section class="card q" data-answer="b">
+<div class="row">
+<div style="flex:1">
+<h3>1) (Probabilidade — multiplicação) Uma caixa tem 3 bolas vermelhas e 2 azuis. Dois alunos retiram, sem reposição, uma bola cada. Qual a probabilidade de ambos retirarem bolas vermelhas?</h3>
+<div class="options">
+<label class="opt"><input type="radio" name="q1" value="a"> 9/25</label>
+<label class="opt"><input type="radio" name="q1" value="b"> 3/5 × 2/4 = 3/10</label>
+<label class="opt"><input type="radio" name="q1" value="c"> 3/5 × 1/5 = 3/25</label>
+<label class="opt"><input type="radio" name="q1" value="d"> 1/2</label>
+</div>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<circle cx="40" cy="45" r="20" fill="#ff6b6b" stroke="#b33" stroke-width="2"/>
+<circle cx="80" cy="45" r="20" fill="#6b9cff" stroke="#2e6fb3" stroke-width="2"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q" data-answer="c">
+<div class="row">
+<div style="flex:1">
+<h3>2) (Probabilidade condicional) Em uma escola, 60% dos alunos cursam Matemática; entre esses, 40% também cursam Física. Qual a probabilidade de um aluno escolhido ao acaso cursar Física e Matemática?</h3>
+<div class="options">
+<label class="opt"><input type="radio" name="q2" value="a"> 0,4</label>
+<label class="opt"><input type="radio" name="q2" value="b"> 0,6</label>
+<label class="opt"><input type="radio" name="q2" value="c"> 0,6 × 0,4 = 0,24</label>
+<label class="opt"><input type="radio" name="q2" value="d"> 0,16</label>
+</div>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="45" r="28" fill="#6ea8ff" fill-opacity="0.6"/>
+<circle cx="78" cy="45" r="28" fill="#ffb36b" fill-opacity="0.6"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q" data-answer="a">
+<div class="row">
+<div style="flex:1">
+<h3>3) (Combinação) De quantas maneiras podemos escolher 4 alunos dentre 10 para formar um grupo?</h3>
+<div class="options">
+<label class="opt"><input type="radio" name="q3" value="a"> C(10,4)</label>
+<label class="opt"><input type="radio" name="q3" value="b"> 10!/6!</label>
+<label class="opt"><input type="radio" name="q3" value="c"> 4^10</label>
+<label class="opt"><input type="radio" name="q3" value="d"> P(10,4)</label>
+</div>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="20" width="30" height="30" rx="4" fill="#cfe5ff"/>
+<rect x="40" y="20" width="30" height="30" rx="4" fill="#a8d1ff"/>
+<rect x="70" y="20" width="30" height="30" rx="4" fill="#6ea8ff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q" data-answer="d">
+<div class="row">
+<div style="flex:1">
+<h3>4) (Esfera) Qual é a área da superfície de uma esfera de raio r?</h3>
+<div class="options">
+<label class="opt"><input type="radio" name="q4" value="a"> 4/3 π r^3</label>
+<label class="opt"><input type="radio" name="q4" value="b"> π r^2</label>
+<label class="opt"><input type="radio" name="q4" value="c"> 2 π r^2</label>
+<label class="opt"><input type="radio" name="q4" value="d"> 4 π r^2</label>
+</div>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="45" r="30" fill="#d6f0ff" stroke="#6ea8ff" stroke-width="2"/>
+<path d="M30 55 q30 18 60 0" fill="none" stroke="#9fd1ff" stroke-width="2"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q" data-answer="b">
+<div class="row">
+<div style="flex:1">
+<h3>5) (Permutação / Arranjo) Quantas palavras distintas podem ser formadas com as letras A, B, C (usando todas)?</h3>
+<div class="options">
+<label class="opt"><input type="radio" name="q5" value="a"> 6</label>
+<label class="opt"><input type="radio" name="q5" value="b"> 3</label>
+<label class="opt"><input type="radio" name="q5" value="c"> 9</label>
+<label class="opt"><input type="radio" name="q5" value="d"> 27</label>
+</div>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<text x="30" y="55" font-size="32" font-family="monospace" fill="#6ea8ff">ABC</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q" data-answer="c">
+<div class="row">
+<div style="flex:1">
+<h3>6) (Probabilidade — multiplicação) Dois eventos independentes A e B têm P(A)=0,5 e P(B)=0,2. Qual a probabilidade de ambos ocorrerem?</h3>
+<div class="options">
+<label class="opt"><input type="radio" name="q6" value="a"> 0,1</label>
+<label class="opt"><input type="radio" name="q6" value="b"> 0,7</label>
+<label class="opt"><input type="radio" name="q6" value="c"> 0,02</label>
+<label class="opt"><input type="radio" name="q6" value="d"> 0,3</label>
+</div>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="25" width="40" height="40" fill="#cfe5ff" stroke="#6ea8ff"/>
+<rect x="50" y="10" width="40" height="40" fill="#a8d1ff" opacity="0.9"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- Discursive questions (Q7-Q16) -->
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>7) (Paralelepípedo) Volume de um paralelepípedo com arestas a, b, c: descreva e calcule para a=2, b=3, c=4.</h3>
+<textarea name="q7" id="q7"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="25" width="60" height="30" fill="#dff3ff" stroke="#6ea8ff"/>
+<line x1="20" y1="25" x2="40" y2="10" stroke="#9fd1ff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>8) (Pirâmide quadrangular) Calcule o volume de uma pirâmide de base L=6 e altura h=9.</h3>
+<textarea name="q8" id="q8"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<polygon points="10,70 60,15 110,70" fill="#fff0db" stroke="#ffb36b"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>9) (Duas semiesferas) Se unirmos duas semiesferas de raio r, qual a capacidade do sólido formado? Calcule para r=3.</h3>
+<textarea name="q9" id="q9"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 55 a30 30 0 0 1 100 0" fill="#d6f0ff" stroke="#6ea8ff"/>
+<path d="M10 35 a30 30 0 0 0 100 0" fill="#d6f0ff" stroke="#6ea8ff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>10) (Calota esférica) Explique a fórmula do volume da calota esférica e calcule para R=5, h=2.</h3>
+<textarea name="q10" id="q10"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="45" r="30" fill="#dff3ff" stroke="#6ea8ff"/>
+<rect x="30" y="45" width="60" height="15" fill="#fff0db" opacity="0.6"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>11) (Cilindro e pedra) Em um cilindro com 10 bolas idênticas, ao adicionar 1 pedra a mais aleatoriamente, qual a probabilidade de tirar uma bola específica se escolhemos uma ao acaso?</h3>
+<textarea name="q11" id="q11"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="15" width="60" height="60" rx="8" fill="#e8f7ff" stroke="#6ea8ff"/>
+<circle cx="60" cy="45" r="6" fill="#ff6b6b"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>12) (Probabilidade — ao menos 1) Em 3 lançamentos de uma moeda justa, qual a probabilidade de obter pelo menos uma cara?</h3>
+<textarea name="q12" id="q12"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="45" r="20" fill="#fff0db" stroke="#ffb36b"/>
+<text x="48" y="52" font-size="14" fill="#b35a00">1/2</text>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>13) (Permutação e probabilidade) Num sorteio de 3 nomes distintos entre 5, qual a probabilidade de um nome específico estar na primeira posição?</h3>
+<textarea name="q13" id="q13"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="20" width="100" height="16" fill="#cfe5ff"/>
+<rect x="10" y="40" width="100" height="16" fill="#a8d1ff"/>
+<rect x="10" y="60" width="100" height="16" fill="#6ea8ff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>14) (Probabilidade — pelo menos um) Em um dia, 20% dos carros passam por um pedágio sem pagar. Em 5 carros, qual a probabilidade de pelo menos um não pagar?</h3>
+<textarea name="q14" id="q14"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="40" width="30" height="15" fill="#ffd6d6" stroke="#ff6b6b"/>
+<rect x="60" y="40" width="30" height="15" fill="#cfe5ff" stroke="#6ea8ff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>15) (Combinação) De quantas maneiras podemos escolher 4 alunos dentre 10 para formar um grupo?</h3>
+<textarea name="q15" id="q15"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="20" width="30" height="30" rx="4" fill="#cfe5ff"/>
+<rect x="40" y="20" width="30" height="30" rx="4" fill="#a8d1ff"/>
+<rect x="70" y="20" width="30" height="30" rx="4" fill="#6ea8ff"/>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="card q">
+<div class="row">
+<div style="flex:1">
+<h3>16) (Permutação com repetição) Quantas sequências de comprimento 3 podem ser formadas com letras A e B, permitindo repetição? Explique.</h3>
+<textarea name="q16" id="q16"></textarea>
+</div>
+<div class="svgbox">
+<svg viewBox="0 0 120 90" width="120" height="90" xmlns="http://www.w3.org/2000/svg">
+<text x="28" y="50" font-size="22" font-family="monospace" fill="#6ea8ff">A B</text>
+</svg>
+</div>
+</div>
+</section>
+
+<footer>
+<button type="button" id="checkBtn">Verificar respostas</button>
+<button type="button" id="resetBtn" class="secondary">Limpar respostas</button>
+<div class="small" style="margin-left:auto">Tema salvo no navegador</div>
+</footer>
+<div id="resultArea" class="hidden"></div>
+</form>
+</div>
+
+<script>
+// Theme handling
+const themeSelect = document.getElementById('themeSelect');
+const body = document.body;
+const saved = localStorage.getItem('prova-theme') || 'light';
+body.setAttribute('data-theme', saved);
+themeSelect.value = saved;
+themeSelect.addEventListener('change', () => {
+  const v = themeSelect.value;
+  body.setAttribute('data-theme', v);
+  localStorage.setItem('prova-theme', v);
+});
+
+// Discursive answers gabarito
+const discursivesGabarito = {
+  q7: "V = a*b*c = 2*3*4 = 24 unidades³",
+  q8: "V = (1/3)*L²*h = (1/3)*36*9 = 108 unidades³",
+  q9: "V = 4/3 π r³ = 4/3 π 3³ = 36π unidades³",
+  q10: "V = π h² (3R - h)/3 = π*2²*(3*5-2)/3 = 52π/3 unidades³",
+  q11: "Probabilidade = 1 bola específica / 11 objetos = 1/11",
+  q12: "Probabilidade = 1 - (1/2)^3 = 7/8",
+  q13: "Probabilidade = 1/5",
+  q14: "P = 1 - 0,8^5 ≈ 0,672",
+  q15: "C(10,4) = 10!/(4!*6!) = 210",
+  q16: "2 letras, 3 posições: 2^3 = 8 sequências"
+};
+
+// Check MC answers (Q1-Q6) + Discursive gabarito (Q7-Q16)
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const sections = Array.from(document.querySelectorAll('.card.q'));
+  let totalMC = 6;
+  let correct = 0;
+  const answers = [];
+
+  // Objetivas
+  sections.slice(0,totalMC).forEach((sec, idx) => {
+    const q = 'q' + (idx+1);
+    const chosen = sec.querySelector('input[name="'+q+'"]:checked');
+    const correctAns = sec.getAttribute('data-answer');
+    const userAns = chosen ? chosen.value : null;
+    answers.push({q: idx+1, user: userAns, correct: correctAns});
+    if(userAns === correctAns) correct++;
+  });
+
+  const resultArea = document.getElementById('resultArea');
+  resultArea.classList.remove('hidden');
+  resultArea.innerHTML = `<div class="card"><strong>Objetivas: você acertou ${correct} de ${totalMC} (Q1–Q6).</strong></div>`;
+
+  // Gabarito das objetivas
+  let list = '<div class="card answer-list"><strong>Gabarito (Q: alternativa)</strong><ul>';
+  answers.forEach(a => {
+    list += `<li>Q${a.q}: ${a.correct}</li>`;
+  });
+  list += '</ul></div>';
+  resultArea.innerHTML += list;
+
+  // Discursivas
+  let discList = '<div class="card answer-list"><strong>Gabarito das discursivas (Q7–Q16)</strong><ul>';
+  for(let i=7; i<=16; i++){
+    const ta = document.getElementById('q'+i);
+    const userAnswer = ta.value || "(não respondeu)";
+    discList += `<li>Q${i}: <br><em>Resposta do usuário:</em> ${userAnswer}<br><em>Gabarito:</em> ${discursivesGabarito['q'+i]}</li><br>`;
+  }
+  discList += '</ul></div>';
+  resultArea.innerHTML += discList;
+  resultArea.scrollIntoView({behavior: 'smooth'});
+});
+
+// Reset button
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.getElementById('quiz').reset();
+  document.getElementById('resultArea').classList.add('hidden');
+});
+</script>
+</body>
+</html>
